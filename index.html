@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2e7d3">
+  <title>One Last Journey with Sosmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="nostalgic">
+  <div class="grain"></div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div id="phase1" class="phase phase-1">
+    <section id="scene-gift" class="scene active">
+      <div class="eyebrow">DEMIS · SOSMAS</div>
+      <h1>There is something<br><span>waiting for you.</span></h1>
+      <p>Buka dulu. Jangan buru-buru nangis.</p>
+      <button id="gift" class="gift" aria-label="Buka hadiah"><span class="ribbon"></span><span class="gift-lid"></span><span class="gift-box"></span></button>
+      <div class="tiny-note">one last journey ↓</div>
+    </section>
+
+    <section id="scene-theme" class="scene">
+      <div class="eyebrow">BEFORE WE START</div>
+      <h2>Sebelum lanjut...<br><span>Mau mengingatnya<br> dengan cara yang mana?</span></h2>
+      <div class="theme-picker">
+        <button class="theme-choice" data-theme-choice="sad"><b>SAD</b><small></small></button>
+        <button class="theme-choice" data-theme-choice="memorable"><b>MEMORABLE</b><small></small></button>
+        <button class="theme-choice selected" data-theme-choice="nostalgic"><b>NOSTALGIC</b><small></small></button>
+      </div>
+    </section>
+
+    <section id="scene-recharge" class="scene">
+      <div class="eyebrow">SCENE 03</div>
+      <h2>Charge your<br><span>last bit of energy.</span></h2>
+      <div class="battery"><div id="batteryFill"></div></div>
+      <div id="energyPercent">0%</div>
+      <p id="energyText">masih kuat?</p>
+      <button id="chargeBtn" class="soft-btn">TAP TO RECHARGE</button>
+    </section>
+
+    <section id="scene-balloons" class="scene balloon-scene">
+      <header class="safe-ui">
+        <div>
+          <div class="eyebrow">SCENE 04</div>
+          <h2>Sebelum lanjut...<br><span>hilangkan semua drama dulu.</span></h2>
+        </div>
+        <div id="balloonProgress" class="progress-pill">0 / 15</div>
+      </header>
+      <div id="balloonPlayfield" class="balloon-playfield" aria-label="Area permainan balon"></div>
+      <footer class="safe-ui balloon-footer"><span id="balloonStatus">Pop all the drama.</span><button id="skipBalloons" class="skip-btn">capek? mau skip dulu?</button></footer>
+    </section>
+
+    <section id="scene-quiz" class="scene">
+      <div class="eyebrow">SCENE 05 · SIAPA NIH?</div>
+      <h2 id="quizQuestion">Siapa yang paling bikin ngakak?</h2>
+      <div id="quizChoices" class="quiz-choices"></div>
+      <div id="quizProgress" class="progress-pill">1 / 8</div>
+    </section>
+
+    <section id="scene-quiz-results" class="scene quiz-results-scene">
+      <div class="eyebrow">SCENE 06 · THE ANSWERS</div>
+      <h2>Dan akhirnya...<br><span>inilah Si Paling.</span></h2>
+      <p class="results-intro">Jawaban yang paling sering kita pilih. Beberapa memang tidak mengejutkan. 😭</p>
+      <div id="quizResultsGallery" class="quiz-results-gallery"></div>
+      <button id="resultsContinue" class="soft-btn">LANJUT KE MEMORY LANE</button>
+    </section>
+
+    <section id="scene-transition" class="scene">
+      <div class="eyebrow">OKAY...</div>
+      <h2>You've survived<br><span>the chaos.</span></h2>
+      <p>Now let's remember why all of this was worth it.</p>
+      <button id="memoryBtn" class="soft-btn">RECHARGE MEMORY</button>
+    </section>
+
+    <section id="scene-final-charge" class="scene">
+      <div class="eyebrow">ONE LAST CHARGE</div>
+      <h2>Loading our<br><span>memory lane.</span></h2>
+      <div class="memory-meter"><div id="memoryFill"></div></div>
+      <div id="memoryPercent">0%</div>
+    </section>
+  </div>
+
+  <div id="phase2" class="phase phase-2" hidden>
+    <nav class="floating-nav">
+      <a href="#hero">HOME</a><a href="#journey">JOURNEY</a><a href="#memories">MEMORIES</a><a href="#people">PEOPLE</a><a href="#message">MESSAGE</a><a href="#ending">END</a>
+    </nav>
+
+    <main>
+      <section id="hero" class="chapter hero">
+        <div class="hero-copy">
+          <div class="eyebrow">DEMIS · SOSMAS</div>
+          <h1>Welcome to our<br><span>memory lane.</span></h1>
+          <p>And suddenly... we were there again.</p>
+          <small>↓ scroll pelan-pelan</small>
+        </div>
+        <div class="photo-stack" id="heroPhotos"></div>
+      </section>
+
+      <section class="chapter time-section">
+        <div class="eyebrow">TIME SPENT IN SOSMAS</div>
+        <h2>Time spent<br><span>being Sosmas.</span></h2>
+        <div class="time-counter" id="timeCounter">00 : 00 : 00 : 00</div>
+        <p>That's how long we've been doing this together.</p>
+        <div class="stats"><span><b id="days">000</b><small>DAYS</small></span><span><b id="hours">00</b><small>HOURS</small></span><span><b id="mins">00</b><small>MINUTES</small></span><span><b id="secs">00</b><small>SECONDS</small></span></div>
+      </section>
+
+      <section id="journey" class="chapter">
+        <div class="section-head"><div class="eyebrow">OUR JOURNEY</div><h2>The things<br><span>we somehow survived.</span></h2></div>
+        <div id="prokerList" class="timeline"></div>
+      </section>
+
+      <section id="memories" class="chapter">
+        <div class="section-head"><div class="eyebrow">CORE MEMORY</div><h2>The tiny things<br><span>we'll miss.</span></h2></div>
+        <div id="memoryGrid" class="memory-grid"></div>
+      </section>
+
+      <section id="people" class="chapter">
+        <div class="section-head"><div class="eyebrow">THE PEOPLE BEHIND THE CHAOS</div><h2>Different people.<br><span>Same beautiful mess.</span></h2></div>
+        <div id="peopleGrid" class="people-grid"></div>
+      </section>
+
+      <section id="message" class="chapter message-section">
+        <div class="section-head"><div class="eyebrow">A FEW WORDS</div><h2>From the people<br><span>who survived it with us.</span></h2></div>
+        <div class="leaders">
+          <article class="letter"><div class="portrait placeholder">K</div><div><span class="hand">Kadiv</span><h3>“Ternyata yang paling susah bukan menjalankan satu periode...”</h3><p>Ganti pesan Kadiv di data JavaScript.</p><button class="voice-btn" data-audio="assets/audio/kadiv.mp3">▶ voice note</button></div></article>
+          <article class="letter"><div class="portrait placeholder">W</div><div><span class="hand">Wakadiv</span><h3>“Kalau nanti kangen, ingat saja betapa berisiknya kita.”</h3><p>Ganti pesan Wakadiv di data JavaScript.</p><button class="voice-btn" data-audio="assets/audio/wakadiv.mp3">▶ voice note</button></div></article>
+        </div>
+      </section>
+
+      <section class="chapter postcard">
+        <div class="postcard-map">GRONINGEN<br><span>53°13′N · 6°34′E</span></div>
+        <div><div class="eyebrow">EVEN FROM GRONINGEN...</div><h2>Some memories<br><span>travel farther than us.</span></h2><p>“Listen to the voice note.”</p><button class="voice-btn" data-audio="assets/audio/groningen-voice.mp3">▶ play voice note</button></div>
+      </section>
+
+      <section class="chapter video-section">
+        <div class="section-head"><div class="eyebrow">ROLL THE TAPE</div><h2>The things<br><span>we didn't post.</span></h2></div>
+        <div class="video-frame"><div class="rec">● REC</div><video controls preload="none" poster="" src="assets/video/media.mp4"></video></div>
+      </section>
+
+      <section class="chapter random-section">
+        <div class="section-head"><div class="eyebrow">THINGS WE'LL NEVER FORGET</div><h2>The random stuff<br><span>that became everything.</span></h2></div>
+        <div id="randomMemories" class="random-wall"></div>
+      </section>
+
+      <section class="chapter creator">
+        <div class="letter-large"><span class="hand">Before we go...</span><h2>Website ini dibuat bukan karena<br>kita sudah lupa...</h2><p>tapi karena kita takut suatu hari nanti kita lupa detail-detail kecilnya.</p><small>— Ganti nama creator di data JavaScript.</small></div>
+      </section>
+
+      <section class="chapter spotify">
+        <div class="record"></div>
+        <div><div class="eyebrow">ONE LAST THING...</div><h2>Let's keep the<br><span>soundtrack going.</span></h2><a class="soft-btn link-btn" href="SPOTIFY_COLLAB_LINK" target="_blank" rel="noreferrer">🎵 OPEN OUR SOSMAS PLAYLIST</a></div>
+      </section>
+
+      <section id="ending" class="chapter ending">
+        <div class="ending-photos" id="endingPhotos"></div>
+        <div class="ending-copy"><div class="eyebrow">PERIODE 2025 / 2026</div><h2>Thank you for<br>the chaos.</h2><h2>Thank you for<br><span>the memories.</span></h2><p>See you somewhere in the next chapter.</p><div class="hand">— Sosmas, signing off.</div><button id="playAgain" class="soft-btn">↻ PLAY AGAIN</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="volume-pill"><button id="muteBtn">♫</button><input id="volume" type="range" min="0" max="1" step=".01" value=".45"></div>
+  <div id="toast" class="toast"></div>
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true"><button id="closeLightbox">×</button><img id="lightboxImg"><div id="lightboxCaption"></div></div>
+  <audio id="bgAudio" loop></audio>
+  <audio id="sfx"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
